@@ -1,0 +1,269 @@
+* {
+    box-sizing: border-box;
+}
+
+
+
+body,
+html {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    font-family: Arial, sans-serif;
+    color: #111;
+}
+
+.header {
+    margin: 20px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #eef2ff;
+}
+
+.logo {
+    height: 56px;
+}
+.footer-left {
+    display: flex;
+    align-items: center;
+}
+.header-right {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.icon-btn {
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.main {
+    max-width: 1100px;
+    margin: 10px auto;
+    padding: 18px;
+}
+
+.top-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.search {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid #e3e6ee;
+    background: #fff;
+    font-size: 14px;
+}
+
+.controls-right {
+    margin-left: 12px;
+}
+
+.btn-sort {
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: none;
+    background: var(--accent-2);
+    color: white;
+    cursor: pointer;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 18px;
+}
+
+.left-col .panel {
+    background: var(--card);
+    padding: 14px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    margin-bottom: 12px;
+}
+
+.categories {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0 0;
+}
+
+.categories li {
+    padding: 8px 6px;
+    border-radius: 8px;
+    cursor: default;
+    color: var(--muted);
+}
+
+.right-col .list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+.card {
+    background: #f1f1f1;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    gap: 12px;
+    padding: 10px;
+    align-items: flex-start;
+}
+
+.card-media img {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f2f4f8;
+}
+
+.card-body {
+    flex: 1;
+    padding-right: 6px;
+}
+
+.item-name {
+    margin: 0 0 6px 0;
+    font-size: 16px;
+}
+
+.points {
+    margin: 0 0 6px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.valid {
+    margin: 0 0 8px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: #333;
+    color: white;
+    font-size: 12px;
+}
+
+.badge.high {
+    background: #ff6b00;
+}
+
+.badge.out {
+    background: #b91c1c;
+}
+
+.sort-drawer {
+    position: fixed;
+    right: -340px;
+    top: 0;
+    width: 320px;
+    height: 100%;
+    background: #fff;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.12);
+    transition: right 0.25s ease;
+    padding: 18px;
+    z-index: 60;
+}
+
+.sort-drawer.open {
+    right: 0;
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.drawer-header h4 {
+    margin: 0;
+    color: var(--accent);
+}
+
+.drawer-header .close {
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.drawer-body {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.drawer-option {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #eef2ff;
+    background: #f8fbff;
+    text-align: left;
+    cursor: pointer;
+}
+
+.footer {
+    max-width: 1100px;
+    margin: 28px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    background: #fff;
+    border-top: 1px solid #eef2ff;
+}
+
+.logo-small {
+    height: 36px;
+    margin-right: 10px;
+}
+
+@media (max-width: 920px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .left-col {
+        order: 2;
+    }
+
+    .right-col {
+        order: 1;
+    }
+
+    .header {
+        padding: 0 12px;
+    }
+
+    .main {
+        padding: 12px;
+    }
+
+    .sort-drawer {
+        width: 90%;
+        right: -100%;
+    }
+
+    .sort-drawer.open {
+        right: 0;
+    }
+}
